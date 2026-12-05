@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg-page: #f7f6f2;
+  --bg-surface: #efeee9;
+  --bg-surface-strong: #e7e5de;
+  --text-headline: #111111;
+  --text-body: #383838;
+  --text-muted: #666664;
+  --border-subtle: #dcdad3;
+  --border-strong: #111111;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-page: #111111;
+  --bg-surface: #1a1a19;
+  --bg-surface-strong: #242422;
+  --text-headline: #f5f4ef;
+  --text-body: #d4d3ce;
+  --text-muted: #9a9993;
+  --border-subtle: #2b2b28;
+  --border-strong: #f5f4ef;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-strong: var(--bg-surface-strong);
+  --color-headline: var(--text-headline);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  background-color: var(--bg-page);
+  color: var(--text-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--text-headline);
+  color: var(--bg-page);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 40ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 140ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 320ms;
+}
+
+.navbar-monogram {
+  object-fit: contain;
+}
+
+html.dark .navbar-monogram {
+  filter: invert(1);
+}
+
+.portrait-color-layer {
+  --spot-radius: 68px;
+  -webkit-mask-image: radial-gradient(
+    circle var(--spot-radius) at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 45%,
+    rgba(0, 0, 0, 0.35) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--spot-radius) at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 45%,
+    rgba(0, 0, 0, 0.35) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media (min-width: 640px) {
+  .portrait-color-layer {
+    --spot-radius: 82px;
+  }
+}
+
+@media (min-width: 768px) {
+  .portrait-color-layer {
+    --spot-radius: 90px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .portrait-color-layer {
+    display: none;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portrait-color-layer {
+    display: none;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  .hero-stagger {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
